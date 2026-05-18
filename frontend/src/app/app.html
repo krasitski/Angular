@@ -1,0 +1,33 @@
+<div class="faq-container">
+
+  <div class="lang-switcher">
+    <button (click)="changeLang('ru')" [class.active]="currentLang() === 'ru'">🇷🇺 RU</button>
+    <button (click)="changeLang('en')" [class.active]="currentLang() === 'en'">🇺🇸 EN</button>
+    <button (click)="changeLang('pl')" [class.active]="currentLang() === 'pl'">🇵🇱 PL</button>
+  </div>
+
+  <h1>
+    @if (currentLang() === 'ru') { База знаний }
+    @else if (currentLang() === 'en') { Knowledge Base }
+    @else { Baza wiedzy }
+  </h1>
+
+  <div class="faq-list">
+    @for (article of articles(); track article.id) {
+    <div class="faq-item" [class.active]="article.isExpanded">
+      <h3 class="question" (click)="toggleAnswer(article)">
+        {{ article.question }}
+        <span class="arrow">▼</span>
+      </h3>
+
+      @if (article.isExpanded) {
+      <div class="answer">
+        <p>{{ article.answer }}</p>
+      </div>
+      }
+    </div>
+    } @empty {
+    <p class="loading">Загрузка данных...</p>
+    }
+  </div>
+</div>

@@ -1,0 +1,125 @@
+.lang-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.lang-switcher button {
+  background: white;
+  border: 2px solid transparent;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #636e72;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.lang-switcher button:hover {
+  background: #f1f2f6;
+  transform: translateY(-2px);
+}
+
+.lang-switcher button.active {
+  border-color: #3498db;
+  color: #3498db;
+  background: #ebf5fb;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+}
+
+.loading {
+  text-align: center;
+  color: #b2bec3;
+  font-style: italic;
+}
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 40px 20px;
+}
+
+.faq-container {
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #2d3436;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  margin-bottom: 40px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.faq-item {
+  margin-bottom: 15px;
+  border: 1px solid #edf2f7;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+  border-color: #3498db;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.15);
+  transform: translateY(-2px);
+}
+
+.question {
+  padding: 20px;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background-color: #fff;
+  color: #2d3436;
+  font-size: 1.1rem;
+  font-weight: 600;
+  user-select: none;
+}
+
+.question:hover {
+  color: #3498db;
+}
+
+.arrow {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  background: #f1f2f6;
+  border-radius: 50%;
+  transition: transform 0.3s ease, background 0.3s ease;
+  font-size: 0.8rem;
+}
+
+.faq-item.active .arrow {
+  background: #3498db;
+  color: white;
+  transform: rotate(180deg);
+}
+
+.answer {
+  padding: 0 20px 20px 20px;
+  color: #636e72;
+  line-height: 1.6;
+  font-size: 1rem;
+  background-color: #fff;
+  animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
